@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-gradient: radial-gradient(circle at top right, #1c1f2e, #0a0b10);
+}
+
+body {
+  background: var(--bg-gradient);
+  min-height: 100-vh;
+  color: #e2e8f0;
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-6 transition-all duration-300;
+  }
+  
+  .glass-card:hover {
+    @apply bg-white/10 border-white/20 shadow-2xl shadow-accent-blue/5;
+  }
+
+  .stat-label {
+    @apply text-xs font-medium text-slate-500 uppercase tracking-wider mb-1;
+  }
+
+  .stat-value {
+    @apply text-2xl font-bold tracking-tight;
+  }
+}
+
+/* Custom animations for the ticker effect */
+@keyframes pulse-green {
+  0% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.5; }
+}
+
+.animate-pulse-green {
+  animation: pulse-green 2s infinite;
+}
